@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandworm Driller</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="hud-strip">
+      <div>
+        <span class="label">深度</span>
+        <strong id="depthValue">0m</strong>
+      </div>
+      <div>
+        <span class="label">货仓</span>
+        <strong id="oreValue">0 / 16</strong>
+      </div>
+      <div>
+        <span class="label">耐热</span>
+        <strong id="heatValue">0%</strong>
+      </div>
+      <div>
+        <span class="label">燃料</span>
+        <strong id="fuelValue">100%</strong>
+      </div>
+    </div>
+
+    <div id="startScreen" class="overlay visible">
+      <div class="panel intro-card">
+        <h1>沙虫钻探机</h1>
+        <p>在流沙层中钻探、收集矿石、避开沙虫与硬岩。每深入一段都会解锁更强的钻机模块，但热量和燃料会越来越吃紧。</p>
+        <ul>
+          <li>方向键 / WASD：推进钻机</li>
+          <li>收集矿石提升货仓，回到地表自动结算补给</li>
+          <li>撞上沙虫、热量爆表或燃料耗尽则结束</li>
+        </ul>
+        <button id="startButton">开始游戏</button>
+      </div>
+    </div>
+
+    <div id="messageBar" class="message-bar"></div>
+    <canvas id="gameCanvas" width="1180" height="620" aria-label="Sandworm Driller 游戏画布"></canvas>
+
+    <div id="endScreen" class="overlay">
+      <div class="panel result-card">
+        <h2 id="resultTitle">钻探结束</h2>
+        <p id="resultText"></p>
+        <button id="restartButton">重新开始</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

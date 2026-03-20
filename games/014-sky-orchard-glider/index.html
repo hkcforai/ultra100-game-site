@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>空中果园滑翔</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="shell">
+      <canvas id="game" width="1100" height="640"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <h1>空中果园滑翔</h1>
+          <p>驾驶滑翔翼穿过云间果园。按 <strong>↑ / ↓</strong> 控制升降，按 <strong>← / →</strong> 微调速度，穿过光环并采到足够果实后在终点平台降落。共 8 段空中航线。</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

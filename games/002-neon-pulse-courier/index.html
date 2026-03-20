@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>霓虹脉冲快递</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="game-frame">
+      <canvas id="game" width="1100" height="640" aria-label="霓虹脉冲快递游戏画面"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <h1>霓虹脉冲快递</h1>
+          <p>沿着霓虹心电轨道高速投递。用 <strong>↑ / ↓</strong> 或 <strong>W / S</strong> 切换三条脉冲线，穿过节奏门洞、收集投递包裹、维持连击。失误三次即结束。</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

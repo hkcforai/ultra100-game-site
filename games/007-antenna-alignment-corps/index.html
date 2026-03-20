@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天线校准军团</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="hud-frame">
+      <div class="intro" id="intro">
+        <div class="briefing">
+          <h1>天线校准军团</h1>
+          <p>轨道风暴导致通讯阵列错位。逐台选中天线，旋转方向并提升功率，让全部卫星窗口同时锁定。</p>
+          <p>每关至少稳定保持 4 秒，共 8 关。</p>
+          <p class="controls">操作：← → 切换天线　↑ ↓ 调整功率　A / D 旋转朝向　Enter 开始</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+      <canvas id="canvas" width="1200" height="720"></canvas>
+      <div class="modal hidden" id="modal">
+        <div class="briefing small">
+          <h2 id="modalTitle"></h2>
+          <p id="modalText"></p>
+          <button id="modalBtn" type="button">继续</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

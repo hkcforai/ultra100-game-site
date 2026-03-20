@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>回声神殿节奏奔行</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="temple-shell">
+    <section id="startScreen" class="start-screen">
+      <h1>回声神殿节奏奔行</h1>
+      <p>跟着石殿回响冲刺，踏准节拍越过障碍并收集回声碑文。</p>
+      <p>← → 换道 · ↑ 跳跃 · ↓ 滑行 · P 暂停</p>
+      <p>每关节奏更快，失误 3 次本轮结束。</p>
+      <button id="startBtn">击响回声</button>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="hud">
+        <div>圣阶 <strong id="levelLabel">1 / 8</strong></div>
+        <div>碑文 <strong id="scoreLabel">0</strong></div>
+        <div>失误 <strong id="missLabel">0 / 3</strong></div>
+      </div>
+      <div class="runway">
+        <div class="lane-markers"><span></span><span></span></div>
+        <div id="runner" class="runner"></div>
+        <div id="objectsLayer" class="objects-layer"></div>
+        <div id="overlay" class="overlay hidden"></div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

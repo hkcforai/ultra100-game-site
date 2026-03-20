@@ -1,0 +1,98 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #90b3c9 0%, #5a7689 42%, #2f3338 100%);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+.dock-stage {
+  position: relative;
+  width: min(1215px, calc(100vw - 30px));
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #e5eef4, #bcc9d3 18%, #66727d 18%, #47525a 100%);
+  border: 5px solid #26323d;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+  overflow: hidden;
+}
+.dock-hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.dock-hud div {
+  background: linear-gradient(180deg, #24323d, #182129);
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: #f5f8fa;
+  border: 2px solid rgba(255,255,255,0.08);
+}
+.dock-hud span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #84d0ff;
+  text-transform: uppercase;
+}
+.dock-hud b { font-size: 26px; }
+canvas {
+  width: 100%;
+  display: block;
+  border-radius: 14px;
+  border: 4px solid #26323d;
+  background: linear-gradient(180deg, #b7d6ea 0 28%, #66869a 28% 55%, #41525f 55% 100%);
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(18, 28, 35, 0.72);
+}
+.overlay.live { display: flex; }
+.sheet {
+  width: min(560px, 100%);
+  padding: 28px;
+  border-radius: 18px;
+  color: #eef7fd;
+  background: linear-gradient(180deg, rgba(35,49,60,0.96), rgba(17,25,31,0.98));
+  border: 3px solid rgba(132, 208, 255, 0.36);
+}
+.sheet h1, .sheet h2 { margin: 0 0 12px; font-size: 38px; }
+.sheet p { margin: 0 0 12px; line-height: 1.6; }
+button {
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  background: linear-gradient(180deg, #ffd25e, #ffb02e);
+  color: #1a1f22;
+  cursor: pointer;
+}
+button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.banner {
+  position: absolute;
+  left: 50%;
+  top: 94px;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(255, 244, 211, 0.95);
+  color: #2b3238;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.banner.show { opacity: 1; }
+@media (max-width: 900px) {
+  .dock-hud { grid-template-columns: repeat(2, 1fr); }
+  .dock-hud b { font-size: 22px; }
+  .sheet h1, .sheet h2 { font-size: 32px; }
+}

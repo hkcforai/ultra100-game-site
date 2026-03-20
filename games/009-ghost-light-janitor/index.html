@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>灵光清障</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="stage" id="stage">
+      <div class="overlay intro" id="intro">
+        <div class="card">
+          <h1>灵光清障</h1>
+          <p>你是夜场清障员。拖着灵灯在黑台上巡回，把游魂引进净化圈，同时避开坍塌吊景与噪声陷阱。</p>
+          <p>每关清理完全部游魂即可过关，共 8 关。</p>
+          <p class="controls">操作：方向键移动　空格爆闪驱散近身噪声</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+      <div class="hud">
+        <span>关卡 <b id="levelLabel">1</b>/8</span>
+        <span>净化 <b id="savedLabel">0</b>/<b id="goalLabel">0</b></span>
+        <span>灵灯 <b id="lightLabel">100</b>%</span>
+      </div>
+      <div id="arena" class="arena"></div>
+      <div class="overlay hidden" id="modal">
+        <div class="card small">
+          <h2 id="modalTitle"></h2>
+          <p id="modalText"></p>
+          <button id="modalBtn" type="button">继续</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

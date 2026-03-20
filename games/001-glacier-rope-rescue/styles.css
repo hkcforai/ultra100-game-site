@@ -1,0 +1,204 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #dbe7f5, #b1c7db);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #123246;
+}
+.game-shell { width: min(100vw, 1280px); padding: 20px; }
+.frame {
+  position: relative;
+  height: min(88vh, 720px);
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #f5fbff 0%, #d7ebfa 40%, #a8d0e8 100%);
+  border: 6px solid rgba(255,255,255,0.8);
+  box-shadow: 0 28px 70px rgba(39, 82, 118, 0.28);
+}
+.mountain-strip {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.42), transparent 42%);
+}
+.mountain-strip::before,
+.mountain-strip::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0 53%, #8fb0c6 53% 100%);
+  clip-path: polygon(0 56%, 15% 60%, 24% 44%, 39% 62%, 47% 38%, 60% 58%, 70% 41%, 83% 63%, 100% 48%, 100% 100%, 0 100%);
+}
+.mountain-strip::after {
+  background: linear-gradient(180deg, transparent 0 58%, #6d93af 58% 100%);
+  clip-path: polygon(0 60%, 10% 54%, 22% 65%, 34% 52%, 44% 70%, 58% 47%, 74% 66%, 89% 50%, 100% 61%, 100% 100%, 0 100%);
+  opacity: 0.9;
+}
+.hud {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(6px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  z-index: 4;
+}
+.playfield { position: absolute; inset: 0; }
+.sled {
+  position: absolute;
+  top: 92px;
+  width: 94px;
+  height: 42px;
+  border-radius: 20px 20px 10px 10px;
+  background: linear-gradient(180deg, #7a3327, #4c201a);
+  border-bottom: 6px solid #f1e5d7;
+  box-shadow: 0 10px 18px rgba(44, 28, 25, 0.25);
+  z-index: 5;
+}
+.sled::before,
+.sled::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  width: 42px;
+  height: 10px;
+  border-radius: 999px;
+  border: 3px solid #f1e5d7;
+}
+.sled::before { left: 5px; }
+.sled::after { right: 5px; }
+.rope-anchor {
+  position: absolute;
+  left: 50%; top: 10px;
+  width: 14px; height: 14px;
+  margin-left: -7px;
+  border-radius: 50%;
+  background: #fefefe;
+  border: 3px solid #27536d;
+}
+.rope {
+  position: absolute;
+  left: 50%; top: 20px;
+  width: 4px;
+  transform-origin: top center;
+  margin-left: -2px;
+  background: repeating-linear-gradient(180deg, #284759 0 10px, #eef6ff 10px 16px);
+  border-radius: 4px;
+}
+.hook {
+  position: absolute;
+  width: 24px; height: 24px;
+  border: 4px solid #294f64;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 18px 0;
+  transform-origin: center;
+}
+.hidden { display: none !important; }
+.climber, .safe-zone, .ice-shard {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.climber {
+  width: 40px; height: 44px;
+  filter: drop-shadow(0 6px 10px rgba(17, 37, 52, 0.22));
+}
+.climber::before {
+  content: "";
+  position: absolute;
+  left: 14px; top: 0;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #ffd5bc;
+}
+.climber::after {
+  content: "";
+  position: absolute;
+  left: 9px; top: 12px;
+  width: 22px; height: 26px;
+  border-radius: 12px 12px 8px 8px;
+  background: linear-gradient(180deg, var(--coat, #ef5b6b), #742b3b);
+}
+.climber .arms, .climber .legs {
+  position: absolute;
+  inset: 0;
+}
+.climber .arms::before, .climber .arms::after,
+.climber .legs::before, .climber .legs::after {
+  content: "";
+  position: absolute;
+  width: 6px; height: 16px;
+  border-radius: 999px;
+  background: #173144;
+}
+.climber .arms::before { left: 7px; top: 18px; transform: rotate(28deg); }
+.climber .arms::after { right: 7px; top: 18px; transform: rotate(-28deg); }
+.climber .legs::before { left: 11px; bottom: 0; transform: rotate(18deg); }
+.climber .legs::after { right: 11px; bottom: 0; transform: rotate(-18deg); }
+.climber.rescued { animation: popAway 0.55s ease forwards; }
+@keyframes popAway { to { opacity: 0; transform: translate(-50%, -70%) scale(0.55); } }
+.safe-zone {
+  width: 84px; height: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(185,225,245,0.9));
+  border: 2px dashed rgba(38,82,109,0.7);
+  border-radius: 999px;
+}
+.safe-zone::before {
+  content: "救援点";
+  position: absolute;
+  inset: -30px 0 auto;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.ice-shard {
+  width: 18px; height: 34px;
+  background: linear-gradient(180deg, #ffffff, #7bc8ff);
+  clip-path: polygon(50% 0, 100% 58%, 66% 100%, 34% 100%, 0 58%);
+  filter: drop-shadow(0 10px 18px rgba(16,67,106,0.2));
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+  background: rgba(226, 240, 248, 0.45);
+}
+.paper-card {
+  width: min(78%, 540px);
+  padding: 30px 34px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fffdf8, #eef5fb);
+  box-shadow: 0 24px 60px rgba(38, 82, 109, 0.24);
+  border: 4px solid rgba(255,255,255,0.8);
+  text-align: center;
+}
+.paper-card.small { width: min(64%, 420px); }
+.paper-card h1, .paper-card h2 { margin: 0 0 14px; }
+.paper-card p { line-height: 1.6; margin: 10px 0; }
+.controls { font-weight: 700; }
+button {
+  margin-top: 12px;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(180deg, #2e84aa, #1f5871);
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(31, 88, 113, 0.25);
+}
+button:hover { filter: brightness(1.06); }

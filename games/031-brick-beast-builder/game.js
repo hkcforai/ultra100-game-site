@@ -1,0 +1,19 @@
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+const intro=document.getElementById('intro'),startBtn=document.getElementById('startBtn'),hud=document.getElementById('hud');
+const modal=document.getElementById('modal'),modalTitle=document.getElementById('modalTitle'),modalText=document.getElementById('modalText'),modalBtn=document.getElementById('modalBtn');
+const levelLabel=document.getElementById('levelLabel'),matchLabel=document.getElementById('matchLabel'),goalLabel=document.getElementById('goalLabel'),lifeLabel=document.getElementById('lifeLabel');
+const levels=[
+[2,4,5,4,3,2],[3,5,6,5,4,2],[4,6,5,6,4,3],[3,6,7,5,6,3],[5,4,7,6,4,5],[4,7,6,7,5,4],[6,5,7,6,7,4],[5,7,8,7,6,5]
+];
+const state={running:false,level:0,keys:new Set(),target:null,stack:null,dropX:0,life:5,last:0,wait:null};
+function loadLevel(i){state.level=i;state.target=levels[i].slice();state.stack=[0,0,0,0,0,0];state.dropX=0;state.life=5;levelLabel.textContent=String(i+1);goalLabel.textContent='6';lifeLabel.textContent='5';updateMatch();draw()}
+function updateMatch(){const m=state.stack.filter((v,i)=>v===state.target[i]).length;matchLabel.textContent=String(m);return m}
+function show(t,txt,b,a){state.running=false;modalTitle.textContent=t;modalText.textContent=txt;modalBtn.textContent=b;modal.classList.remove('hidden');state.wait=a}
+function resume(){modal.classList.add('hidden');state.last=performance.now();state.running=true;requestAnimationFrame(loop)}
+function fail(txt){show('装配返工',txt,'重做本关',()=>{loadLevel(state.level);resume()})}
+function win(){if(state.level===7)show('砖兽列装完成','8 种砖兽轮廓全部装配成功。','再拼一轮',()=>{loadLevel(0);resume()});else show('装配成功',`第 ${state.level+1} 关砖兽已成形。`,'下一关',()=>{loadLevel(state.level+1);resume()})}
+function drop(){state.stack[state.dropX]++;if(state.stack[state.dropX]>state.target[state.dropX])state.life--;lifeLabel.textContent=String(state.life);const m=updateMatch();if(state.life<=0){fail('投砖过量，结构被你堆歪了。');return}if(m===6){win()}}
+function update(dt){if(state.keys.has('ArrowLeft')&&!state.leftLock){state.dropX=Math.max(0,state.dropX-1);state.leftLock=true}else if(!state.keys.has('ArrowLeft'))state.leftLock=false;if(state.keys.has('ArrowRight')&&!state.rightLock){state.dropX=Math.min(5,state.dropX+1);state.rightLock=true}else if(!state.keys.has('ArrowRight'))state.rightLock=false}
+function draw(){ctx.clearRect(0,0,1200,720);ctx.fillStyle='#a9ddff';ctx.fillRect(0,0,1200,720);ctx.fillStyle='#7cc87b';ctx.fillRect(0,560,1200,160);const ox=340,oy=560,w=80;ctx.fillStyle='rgba(255,255,255,.3)';for(let i=0;i<6;i++){ctx.fillRect(ox+i*w,160,w-8,400)}for(let i=0;i<6;i++){for(let y=0;y<state.target[i];y++){ctx.fillStyle='rgba(66,104,148,.18)';ctx.fillRect(ox+i*w+8,oy-(y+1)*38,w-18,34)}for(let y=0;y<state.stack[i];y++){ctx.fillStyle=['#ff7f50','#ffd95a','#5fd1b6','#9b8cff','#ff86d3','#6aa7ff'][i];ctx.fillRect(ox+i*w+8,oy-(y+1)*38,w-18,34)}}ctx.strokeStyle='#404e68';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(ox+state.dropX*w+w/2,70);ctx.lineTo(ox+state.dropX*w+w/2,130);ctx.stroke();ctx.fillStyle='#ffb13b';ctx.fillRect(ox+state.dropX*w+14,130,w-28,28);ctx.fillStyle='#21507a';ctx.font='600 16px Comic Sans MS';ctx.fillText('浅色轮廓是目标高度，实色砖块是当前装配',24,694)}
+function loop(t){if(!state.running)return;const dt=Math.min(0.033,(t-state.last)/1000||0.016);state.last=t;update(dt);draw();if(state.running)requestAnimationFrame(loop)}
+startBtn.addEventListener('click',()=>{intro.classList.add('hidden');hud.classList.remove('hidden');loadLevel(0);resume()});modalBtn.addEventListener('click',()=>{const fn=state.wait;state.wait=null;if(fn)fn()});document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();if(e.code==='Space'&&!e.repeat&&state.running)drop();state.keys.add(e.code)});document.addEventListener('keyup',e=>state.keys.delete(e.code));window.addEventListener('blur',()=>state.keys.clear());draw();

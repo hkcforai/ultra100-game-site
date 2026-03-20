@@ -1,0 +1,1 @@
+document.querySelectorAll('.tile').forEach((el,i)=>{el.animate([{opacity:0,transform:'translateY(20px) scale(.98)'},{opacity:1,transform:'translateY(0) scale(1)'}],{duration:360,delay:i*35,fill:'forwards',easing:'ease-out'})})

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>峡谷绞盘运输</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="frame">
+      <div class="overlay intro" id="intro">
+        <div class="panel">
+          <h1>峡谷绞盘运输</h1>
+          <p>驾驶高架绞盘，把补给吊舱跨谷送到接收台。你要先横移，再升降，避开岩柱、风摆和坠石。</p>
+          <p>每关送达全部吊舱即可过关，共 8 关。</p>
+          <p class="controls">操作：← → 横移吊车　↑ ↓ 升降绳索　空格投放吊舱</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+      <canvas id="canvas" width="1200" height="720"></canvas>
+      <div class="overlay hidden" id="modal">
+        <div class="panel small">
+          <h2 id="modalTitle"></h2>
+          <p id="modalText"></p>
+          <button id="modalBtn" type="button">继续</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

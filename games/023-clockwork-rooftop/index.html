@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>发条屋顶追逐</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="frame">
+    <section id="startScreen" class="start-screen">
+      <h1>发条屋顶追逐</h1>
+      <p>在发条屋顶间追逐动力芯片，收集全部齿轮钥匙后抵达天台出口。</p>
+      <p>← → 移动 · Z / ↑ 跳跃 · X 冲刺 · R 重开当前关</p>
+      <button id="startBtn">开始游戏</button>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <div class="topbar">
+        <div>关卡 <strong id="levelLabel">1 / 8</strong></div>
+        <div>钥匙 <strong id="keyLabel">0 / 0</strong></div>
+        <div>余命 <strong id="lifeLabel">3</strong></div>
+      </div>
+      <canvas id="gameCanvas" width="920" height="560"></canvas>
+      <div id="overlay" class="overlay hidden"></div>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

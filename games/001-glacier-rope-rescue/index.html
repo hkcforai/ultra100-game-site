@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冰川绳索救援</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section id="gameFrame" class="frame intro-mode">
+      <div id="introScreen" class="overlay intro-screen">
+        <div class="paper-card">
+          <h1>冰川绳索救援</h1>
+          <p>左右移动救援雪橇，调整位置后放下绳索，把受困者一名名拉回冰脊。</p>
+          <p>避开落冰、稳住绳摆、在气温耗尽前完成 8 个救援任务。</p>
+          <p class="controls">操作：← → 移动　↓ 放绳 / 收绳　空格锁定救援</p>
+          <button id="startButton" type="button">开始游戏</button>
+        </div>
+      </div>
+
+      <div class="hud">
+        <div>关卡 <span id="levelLabel">1</span>/8</div>
+        <div>已救援 <span id="rescuedLabel">0</span>/<span id="targetLabel">0</span></div>
+        <div>气温 <span id="temperatureLabel">100</span>%</div>
+      </div>
+
+      <div class="mountain-strip"></div>
+      <div id="playfield" class="playfield">
+        <div id="sled" class="sled">
+          <div class="rope-anchor"></div>
+          <div id="rope" class="rope hidden"></div>
+          <div id="hook" class="hook hidden"></div>
+        </div>
+        <div id="levelNodes"></div>
+        <div id="shards"></div>
+      </div>
+
+      <div id="messageOverlay" class="overlay message hidden">
+        <div class="paper-card small">
+          <h2 id="messageTitle">任务完成</h2>
+          <p id="messageText"></p>
+          <button id="messageButton" type="button">继续</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

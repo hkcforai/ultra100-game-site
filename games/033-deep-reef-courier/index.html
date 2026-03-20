@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深礁快递航路</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="reef-frame">
+    <div id="intro" class="veil show">
+      <div class="card">
+        <h1>深礁快递航路</h1>
+        <p>深礁裂谷里散落着待送包裹。你要潜过暗流，先拾起包裹，再送到右侧信标出口，避开来回游走的毒刺群。</p>
+        <ul>
+          <li>方向键 / WASD：潜游移动</li>
+          <li>先碰包裹，再把它送到信标</li>
+          <li>氧气有限，触碰毒刺就会失败</li>
+        </ul>
+        <button id="startBtn">开始游戏</button>
+      </div>
+    </div>
+
+    <div class="hud">
+      <div><span>关卡</span><strong id="levelValue">1 / 8</strong></div>
+      <div><span>送达</span><strong id="parcelValue">0 / 3</strong></div>
+      <div><span>氧气</span><strong id="airValue">88%</strong></div>
+      <div><span>得分</span><strong id="scoreValue">0</strong></div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="1160" height="620"></canvas>
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <div id="ending" class="veil">
+      <div class="card">
+        <h2 id="endTitle">任务结束</h2>
+        <p id="endText"></p>
+        <button id="restartBtn">重新开始</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

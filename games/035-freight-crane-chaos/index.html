@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freight Crane Chaos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dock-stage">
+    <div id="intro" class="overlay live">
+      <div class="sheet">
+        <h1>货运吊机大乱调</h1>
+        <p>你要在繁忙货场里操控吊机，把编号货箱准确送进对应码位。货物会摆动，风会突变，撞上障碍或落地太猛都会扣绩效。</p>
+        <p>← → / A D：移动吊车　↑ ↓ / W S：升降吊钩　空格：挂取 / 放下</p>
+        <button id="startBtn">开始游戏</button>
+      </div>
+    </div>
+
+    <div class="dock-hud">
+      <div><span>关卡</span><b id="levelValue">1 / 8</b></div>
+      <div><span>剩余货箱</span><b id="cargoValue">0</b></div>
+      <div><span>绩效</span><b id="scoreValue">0</b></div>
+      <div><span>风速</span><b id="windValue">Calm</b></div>
+    </div>
+
+    <canvas id="dockCanvas" width="1160" height="610"></canvas>
+    <div id="banner" class="banner"></div>
+
+    <div id="result" class="overlay">
+      <div class="sheet">
+        <h2 id="resultTitle">作业结束</h2>
+        <p id="resultText"></p>
+        <button id="restartBtn">重新开始</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>

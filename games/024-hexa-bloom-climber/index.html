@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>六角花塔攀升</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <section class="shell">
+      <canvas id="game" width="1100" height="640"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="panel">
+          <h1>六角花塔攀升</h1>
+          <p>在不断上升的六角花塔之间跳跃攀升。按 <strong>← / →</strong> 切换列，按 <strong>↑</strong> 跳到更高花瓣。随着分数增长，塔会加速并解锁滑刺、枯瓣等新危险。</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

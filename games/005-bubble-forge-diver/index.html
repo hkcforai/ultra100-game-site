@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>深潜气泡熔炉</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <section class="tank" id="tank">
+      <div class="overlay intro" id="intro">
+        <div class="panel">
+          <h1>深潜气泡熔炉</h1>
+          <p>深潜工坊的矿核必须靠气泡浮力送进熔炉。你要驾驶潜航员推送气泡、躲开深海生物、按顺序点亮 8 座熔炉。</p>
+          <p class="controls">操作：方向键游动　空格释放脉冲推动附近气泡</p>
+          <button id="startBtn" type="button">开始游戏</button>
+        </div>
+      </div>
+      <div class="hud">
+        <span>关卡 <b id="levelLabel">1</b>/8</span>
+        <span>熔炉 <b id="forgeLabel">0</b>/<b id="forgeTarget">0</b></span>
+        <span>氧气 <b id="oxygenLabel">100</b>%</span>
+      </div>
+      <div class="reef glow-a"></div>
+      <div class="reef glow-b"></div>
+      <div id="arena" class="arena"></div>
+      <div id="modal" class="overlay hidden">
+        <div class="panel small">
+          <h2 id="modalTitle"></h2>
+          <p id="modalText"></p>
+          <button id="modalBtn" type="button">继续</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
